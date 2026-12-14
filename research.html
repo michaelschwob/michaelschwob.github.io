@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Michael R. Schwob</title>
+<meta name="description" content="Michael Schwob's research: mechanistic spatio-temporal models, landscape genomics and gene flow, compositional data on the hypersphere, and ecological applications.">
+<meta name="theme-color" content="#17342a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research | Michael R. Schwob">
+<meta property="og:description" content="Michael Schwob's research: mechanistic spatio-temporal models, landscape genomics and gene flow, compositional data on the hypersphere, and ecological applications.">
+<meta property="og:url" content="https://michaelschwob.github.io/research.html">
+<meta property="og:image" content="https://michaelschwob.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://michaelschwob.github.io/research.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead page-head">
+  <div class="field-layer" data-scene="network" data-seed="11"></div>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="nav-home" href="index.html">Michael R. Schwob</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links">
+      <li><a href="research.html" aria-current="page">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="teaching.html">Teaching</a></li>
+      <li><a href="students.html">Students</a></li>
+      <li><a href="assets/Schwob_CV.pdf">CV</a></li>
+    </ul>
+  </nav>
+  <div class="wrap">
+    <h1>Research</h1>
+    <div class="scene-note"><button type="button" data-field-toggle aria-pressed="false" hidden>Pause motion</button><p>Gene flow travels along dyads between sampled populations; the darker, high-resistance ground impedes flow.</p></div>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="approach-h">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="approach-h">Approach</h2>
+        <p>Ecological data are rarely independent. Detections of an animal at nearby traps depend on where it spends its time, populations exchange genes across a landscape, and the parts of a composition are linked because they sum to one. I account for these dependencies with Bayesian hierarchical models, which separate the measurements from the process that generated them. Importantly, each model is specified mechanistically such that its parameters answer the scientific question that motivated the study.</p>
+      </div>
+      <ol class="hierarchy">
+        <li><h3>Data Model</h3><p>How the measurements arise from the latent process, including detection and measurement error.</p><p class="eg">For example, which detectors record an animal, given where it spends its time.</p></li>
+        <li><h3>Process Model</h3><p>The mechanisms that govern the latent process in space and time.</p><p class="eg">For example, gene flow that follows the resistance of a landscape.</p></li>
+        <li><h3>Parameter Model</h3><p>Priors on the parameters of the data and process models.</p><p class="eg">For example, plausible rates of dispersal.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="threads">
+  <article class="thread wrap" id="mechanisms" aria-labelledby="mechanisms-h">
+      <figure class="plate-figure">
+        <div class="plate"><img src="assets/img/figures/spatio-temporal.svg" width="600" height="420" loading="lazy" decoding="async" alt="Three stacked planes show a latent process at three times, with the same sites observing it as its highest region drifts."></div>
+        <figcaption class="caption">A latent process at three times. The same six sites observe the process as its highest region drifts, and dashed lines join each site across time.</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="mechanisms-h">Mechanistic Spatio-Temporal Models</h2>
+        <p>Many ecological processes move through space and change over time. An invasive species spreads from the places where it was introduced, and an insect population emerges and declines with the season. I build process models from such mechanisms using differential equations, agent-based rules, and population dynamics such that the parameters describe the mechanism that generated the data.</p>
+        <p>Because mechanistic models are often expensive to fit, I also develop computational strategies for large data sets. Composite likelihoods weight pairs of observations by their lags in space and time, and recursive Bayesian computing fits a model in stages, some of which can run in parallel. I also account for preferential sampling, in which the times that researchers choose to sample depend on the process that they study.</p>
+        <p class="related-label">Related Papers</p>
+        <ul class="related" data-list="pubs-theme" data-theme-key="st"></ul>
+      </div>
+  </article>
+  <article class="thread wrap" id="genomics" aria-labelledby="genomics-h">
+      <figure class="plate-figure">
+        <div class="plate"><img src="assets/img/figures/landscape-genomics.svg" width="600" height="420" loading="lazy" decoding="async" alt="Populations on a landscape joined by lines whose width shows gene flow, which is lowest across a band of high resistance."></div>
+        <figcaption class="caption">Dyadic gene flow on a landscape. Each line is a dyad (i.e., a pair of sampled populations), and its width shows the gene flow between the two populations. Shading shows the resistance of the landscape, which is highest in the dark band, and dyads that cross the band are thin. The highlighted dyad (<i>i</i>, <i>j</i>) crosses through a gap in the band that acts as a corridor.</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="genomics-h">Landscape Genomics and Gene Flow</h2>
+        <p>Gene flow among populations depends on the landscape between them. Dyadic models, which relate the genetic similarity of each pair of populations to the landscape that separates them, can infer which features of a landscape facilitate or impede gene flow. I link dyadic models to stochastic differential equations that describe the flow of a process, account for dependence in space and time, and allow the effect of the landscape to vary across space.</p>
+        <p>Recent applications include ancient human genomes from Bronze Age Europe and the invasive grass <i>Bromus tectorum</i> (cheatgrass), whose founder effects and multiple introductions make gene flow nonstationary.</p>
+        <p class="related-label">Related Papers</p>
+        <ul class="related" data-list="pubs-theme" data-theme-key="lg"></ul>
+      </div>
+  </article>
+  <article class="thread wrap" id="compositional" aria-labelledby="compositional-h">
+      <figure class="plate-figure">
+        <div class="plate"><img src="assets/img/figures/compositional.svg" width="600" height="420" loading="lazy" decoding="async" alt="Compositions in a triangle, the simplex, are carried by a square-root map to the positive orthant of a sphere."></div>
+        <figcaption class="caption">The square-root map takes the simplex to the positive orthant of the sphere. Compositions with an exact zero, drawn in maroon, map to its boundary.</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="compositional-h">Compositional Data on the Hypersphere</h2>
+        <p>Compositional data, such as the relative abundances of species in a community, are non-negative and sum to one. Log-ratio transformations and Dirichlet models are common choices for such data, yet both assume more than many data sets support. Log-ratio transformations require strictly positive components, and Dirichlet models allow only negative correlations among them.</p>
+        <p>I map compositions to the positive orthant of the hypersphere with a square-root transformation, which accommodates exact zeros and positive correlations. My spatial hyperspheric models truncate the elliptically symmetric angular Gaussian distribution to the positive orthant, include multivariate spatial random effects, and propagate uncertainty from the classifiers that often produce compositional data. We used the models to analyze classified bioacoustic signals of the downy woodpecker (<i>Dryobates pubescens</i>).</p>
+        <p class="related-label">Related Papers</p>
+        <ul class="related" data-list="pubs-theme" data-theme-key="coda"></ul>
+      </div>
+  </article>
+  <article class="thread wrap" id="applications" aria-labelledby="applications-h">
+      <figure class="plate-figure">
+        <div class="plate"><img src="assets/img/figures/capture-recapture.svg" width="600" height="420" loading="lazy" decoding="async" alt="A grid of detectors over the space use of one animal; the detectors that recorded the animal are filled."></div>
+        <figcaption class="caption">A geostatistical capture-recapture model. Detectors sit on a grid over the space use of one animal, which has several separate peaks, and filled detectors recorded the animal.</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="applications-h">Populations and Environmental Change</h2>
+        <p>I often collaborate with scientists to better understand populations and how they evolve alongside the environment. Current collaborations examine how U.S. tree species respond to short- and long-term nitrogen deposition, how sulfur and carbon dioxide deposition affect forests in national parks, how plant invasion and stream restoration shape seasonal soundscapes, how barriers at the bridgeheads of invasions can be classified and leveraged, and how demography, connectivity, and species interactions can guide the management of multiple species.</p>
+        <p class="related-label">Related Papers</p>
+        <ul class="related" data-list="pubs-theme" data-theme-key="eco"></ul>
+      </div>
+  </article>
+  </div>
+
+  <section id="beyond" aria-labelledby="beyond-h">
+    <div class="wrap">
+      <div class="beyond">
+        <h2 id="beyond-h">Beyond Ecology and the Environmental Sciences</h2>
+        <p>My methods also apply outside of ecology and the environmental sciences. With Chris Franck, I co-advise <a href="students.html">Andy Greene</a>, who analyzes political science data with compositional methods. I am also working on a linguistics application of the dyadic models that were originally designed for gene flow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="funding-h">
+    <div class="wrap">
+      <h2 id="funding-h">Funding</h2>
+      <ul class="grants" data-list="grants"></ul>
+      <noscript><p class="note">This list needs JavaScript. My <a href="assets/Schwob_CV.pdf">CV</a> has the complete record.</p></noscript>
+      <h2 id="affiliations-h" class="sub-h">Affiliations at Virginia Tech</h2>
+      <ul class="grants">
+        <li><p class="g-title"><a href="https://ecoforecast.centers.vt.edu/">Center for Ecosystem Forecasting</a></p><p class="g-meta">Core faculty</p></li>
+        <li><p class="g-title"><a href="https://biostat.centers.vt.edu/">Center for Biostatistics and Health Data Science</a></p><p class="g-meta">Affiliate faculty</p></li>
+        <li><p class="g-title"><a href="https://globalchange.vt.edu/research/working-groups/invasive-species-collaborative.html">Invasive Species Collaborative</a></p><p class="g-meta">Affiliate faculty</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-name">Michael R. Schwob</p>
+        <p>Assistant Professor, Department of Statistics, Virginia Tech</p>
+        <p>210-B Hutcheson Hall, 250 Drillfield Drive, Blacksburg, Virginia</p>
+        <p><a href="mailto:schwob@vt.edu">schwob@vt.edu</a></p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="research.html">Research</a></li>
+        <li><a href="https://scholar.google.com/citations?user=pIw1XUEAAAAJ">Google Scholar</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="https://github.com/michaelschwob">GitHub</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="https://www.linkedin.com/in/michael-schwob-b945ab101">LinkedIn</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="assets/Schwob_CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="foot-small">Set in Crimson Pro and Source Sans 3. The graphics at the top of each page are simulated in your browser.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/scenes.js"></script>
+</body>
+</html>
