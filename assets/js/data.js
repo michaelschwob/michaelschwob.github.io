@@ -293,7 +293,6 @@ window.SITE = {
     { name: "Yellowstone National Park", lat: 44.6, lon: -110.5, with: "Becky Catlett", works: [
       { year: 2026, text: "Grizzly bear scavenging of ungulate carcasses." } ] },
     { name: "Contiguous United States", lat: 39.5, lon: -98.6, extent: 17, with: "Mary Lofton and Quinn Thomas", works: [
-      { year: 2025, text: "Short- and long-term responses of U.S. tree species to nitrogen deposition." },
       { year: 2026, text: "How sulfur and carbon dioxide deposition affect the forests of national parks." } ] },
     { name: "Western United States", lat: 41.0, lon: -117.5, extent: 9, with: "collaborators in the BromeCast network", works: [
       { year: 2025, text: "Dyadic flow models of nonstationary gene flow in invasive cheatgrass." } ] },

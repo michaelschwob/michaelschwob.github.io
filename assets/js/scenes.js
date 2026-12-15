@@ -124,6 +124,7 @@
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.strokeStyle = rgba(col.line, 0.26); ctx.lineWidth = 0.9; ctx.stroke(minor);
     ctx.strokeStyle = rgba(col.line, 0.5); ctx.lineWidth = 1.3; ctx.stroke(major);
+    return { lo: lo, hi: hi };
   }
 
   /* a field built from Gaussian bumps, in pixels */
@@ -158,7 +159,16 @@
         var gap = 1 - 0.88 * Math.exp(-Math.pow(along - gapS, 2) / (2 * Math.pow(0.07 * H, 2)));
         return 0.15 + band * gap + 0.35 * hills(x, y);
       };
-      relief(S, S.ctx.base, function (x, y) { return -S.res(x, y); }, 18);
+      var shade = relief(S, S.ctx.base, function (x, y) { return -S.res(x, y); }, 18);
+
+      /* local speed of gene flow: fast on light ground, a crawl on the darkest,
+         high-resistance ground, eased exactly as the relief shades resistance */
+      var resLo = -shade.hi, resSpan = (shade.hi - shade.lo) || 1;
+      var fast = narrow ? 84 : 118, slowdown = Math.log(14);
+      S.speed = function (x, y) {
+        var u = clamp((S.res(x, y) - resLo) / resSpan, 0, 1);
+        return fast * Math.exp(-slowdown * u * u * (3 - 2 * u));
+      };
 
       var dmin = clamp(0.2 * H, 46, 92);
       var nodes = scatter(r, x0 + 18, W - 22, 0.14 * H, 0.88 * H, dmin, narrow ? 14 : 22);
@@ -176,7 +186,13 @@
             var t = q / 12;
             sum += S.res(nodes[i].x + (nodes[j].x - nodes[i].x) * t, nodes[i].y + (nodes[j].y - nodes[i].y) * t);
           }
-          edges.push({ a: i, b: j, len: near[k].d, c: Math.exp(-2.6 * sum / 13), bias: 0.25 + 0.5 * r() });
+          /* the speed along the dyad, sampled from node a to node b */
+          var sp = [];
+          for (var q2 = 0; q2 <= 32; q2++) {
+            var t2 = q2 / 32;
+            sp.push(S.speed(nodes[i].x + (nodes[j].x - nodes[i].x) * t2, nodes[i].y + (nodes[j].y - nodes[i].y) * t2));
+          }
+          edges.push({ a: i, b: j, len: near[k].d, c: Math.exp(-2.6 * sum / 13), bias: 0.25 + 0.5 * r(), sp: sp });
         }
       }
       var cmax = 0;
@@ -198,10 +214,17 @@
         ctx.strokeStyle = rgba(S.col.ring, 0.9); ctx.lineWidth = 1.6; ctx.stroke();
       });
     },
+    /* speed of packet p where it is now, in pixels per second */
+    speedAt: function (p) {
+      var sp = p.e.sp, f = (p.from === p.e.a ? p.t : 1 - p.t) * (sp.length - 1);
+      var k = Math.min(sp.length - 2, Math.floor(f)), w = f - k;
+      return sp[k] + (sp[k + 1] - sp[k]) * w;
+    },
     spawn: function (S, e, t) {
       var fwd = S.r() < e.bias;
-      S.packets.push({ e: e, from: fwd ? e.a : e.b, to: fwd ? e.b : e.a, t: t || 0,
-                       dur: e.len / (26 + 70 * e.c) });
+      var p = { e: e, from: fwd ? e.a : e.b, to: fwd ? e.b : e.a, t: t || 0 };
+      p.v = this.speedAt(p);
+      S.packets.push(p);
     },
     frame: function (S, dt) {
       var self = this;
@@ -210,7 +233,8 @@
       });
       for (var i = S.packets.length - 1; i >= 0; i--) {
         var p = S.packets[i];
-        p.t += dt / p.dur;
+        p.v = this.speedAt(p);
+        p.t += p.v * dt / p.e.len;
         if (p.t >= 1) { S.pulses.push({ n: p.to, t: 0 }); S.packets.splice(i, 1); }
       }
       for (var k = S.pulses.length - 1; k >= 0; k--) {
@@ -229,7 +253,8 @@
       });
       S.packets.forEach(function (p) {
         var A = S.nodes[p.from], B = S.nodes[p.to];
-        var t = p.t, t0 = Math.max(0, t - 0.12);
+        /* the tail shows where the packet was a quarter second ago, so fast flow streaks and slow flow does not */
+        var t = p.t, t0 = Math.max(0, t - clamp(0.26 * p.v, 2, 44) / p.e.len);
         var x = A.x + (B.x - A.x) * t, y = A.y + (B.y - A.y) * t;
         var x0 = A.x + (B.x - A.x) * t0, y0 = A.y + (B.y - A.y) * t0;
         var fade = Math.min(1, t / 0.12, (1 - t) / 0.12);

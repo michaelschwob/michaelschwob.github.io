@@ -237,7 +237,48 @@
     });
   }
 
-  function init() { renderLists(); markExternal(document); wireMenu(); }
+  /* copy text in the click itself, so that it works in Safari and in embedded previews;
+     calls done(true) on success and done(false) when no copy method is allowed */
+  function copyText(s, done) {
+    var t = document.createElement("textarea"), back = document.activeElement, ok = false;
+    t.value = s;
+    t.setAttribute("readonly", "");
+    t.setAttribute("aria-hidden", "true");
+    t.tabIndex = -1;
+    t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(t);
+    t.select();
+    t.setSelectionRange(0, s.length);
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    if (back && back.focus) back.focus({ preventScroll: true });
+    if (ok || !(navigator.clipboard && navigator.clipboard.writeText)) { done(ok); return; }
+    navigator.clipboard.writeText(s).then(function () { done(true); }, function () { done(false); });
+  }
+
+  /* The email icon opens the visitor's mail app and also copies the address,
+     since many visitors write from webmail and have no mail app to open. */
+  function wireEmail() {
+    var a = document.querySelector("[data-copy-email]");
+    if (!a) return;
+    var addr = a.getAttribute("data-copy-email"), tip = a.querySelector(".tip"),
+        live = document.querySelector("[data-copy-status]"), base = tip ? tip.textContent : "", timer;
+    a.addEventListener("click", function () {
+      copyText(addr, function (ok) {
+        if (tip) tip.textContent = ok ? "Address copied" : addr;
+        if (live) live.textContent = ok ? "Email address copied." : "";
+        a.classList.add("is-flash");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          a.classList.remove("is-flash");
+          if (tip) tip.textContent = base;
+          if (live) live.textContent = "";
+        }, 2600);
+      });
+    });
+  }
+
+  function init() { renderLists(); markExternal(document); wireMenu(); wireEmail(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

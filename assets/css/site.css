@@ -139,6 +139,19 @@ section.band, section + section.band { padding-top: clamp(56px, 8vw, 104px); }
 .btn:hover { border-color: var(--on-dark); color: var(--on-dark); text-decoration: none; background: rgb(255 255 255 / 0.06); }
 .btn.primary { background: var(--on-dark); color: var(--hemlock); border-color: var(--on-dark); }
 .btn.primary:hover { background: #ffffff; color: var(--hemlock); }
+/* round icon links in the hero, like the sites in the field behind them; the name shows on hover and focus */
+.icon-links { gap: 12px; }
+.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; color: var(--on-dark); border: 1px solid color-mix(in srgb, var(--on-dark) 42%, transparent); background: transparent; text-decoration: none; }
+.icon-btn .ico { width: 22px; height: 22px; transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.icon-btn:hover { border-color: var(--on-dark); color: var(--on-dark); background: rgb(255 255 255 / 0.07); text-decoration: none; }
+.icon-btn:hover .ico, .icon-btn:focus-visible .ico { transform: rotate(-8deg) scale(1.08); }
+.icon-btn.primary { background: var(--on-dark); color: var(--hemlock); border-color: var(--on-dark); }
+.icon-btn.primary:hover { background: #ffffff; color: var(--hemlock); }
+.icon-btn .tip { --tx: -50%; position: absolute; top: calc(100% + 9px); left: 50%; z-index: 3; transform: translate(var(--tx), -3px); white-space: nowrap; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.01em; color: var(--on-dark); background: rgb(10 28 21 / 0.9); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 2px; padding: 7px 9px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; }
+.icon-links li:first-child .tip { --tx: 0%; left: 0; }
+.icon-btn:focus-visible .tip, .icon-btn.is-flash .tip { opacity: 1; transform: translate(var(--tx), 0); }
+@media (hover: hover) { .icon-btn:hover .tip { opacity: 1; transform: translate(var(--tx), 0); } }
+@media (prefers-reduced-motion: reduce) { .icon-btn .ico, .icon-btn .tip { transition: none; } .icon-btn:hover .ico, .icon-btn:focus-visible .ico { transform: none; } }
 .masthead :focus-visible { outline-color: var(--rose); }
 .field-note { position: absolute; right: var(--gutter); bottom: 22px; z-index: 2; max-width: 31rem; display: flex; gap: 14px; align-items: flex-start; font: 400 0.86rem/1.45 var(--sans); color: var(--on-dark-2); background: rgb(10 28 21 / 0.74); border: 1px solid rgb(255 255 255 / 0.1); padding: 11px 13px; border-radius: 2px; }
 .field-note p { margin: 0; }
@@ -346,7 +359,8 @@ details.earlier[open] summary::before { transform: rotate(45deg) translate(-2px,
 .book ol li { break-inside: avoid; }
 @media (max-width: 640px) { .book { grid-template-columns: minmax(0, 1fr); } .book img { max-width: 220px; } .book ol { columns: 1; } }
 
-.lab-intro { font-size: 1.3rem; line-height: 1.5; color: var(--ink-2); max-width: 46rem; margin: 0 0 clamp(32px, 5vw, 52px); }
+/* one line wherever the page is wide enough: the type eases from 1.3rem down to 1.1rem to keep the sentence on one line, then wraps evenly */
+.lab-intro { font-size: clamp(1.1rem, calc((min(100vw, var(--wrap)) - 2 * var(--gutter)) / 52), 1.3rem); line-height: 1.5; color: var(--ink-2); max-width: none; text-wrap: balance; margin: 0 0 clamp(32px, 5vw, 52px); }
 
 /* ---------- prospective students ---------- */
 .students-note { display: grid; grid-template-columns: minmax(0, 46rem) minmax(200px, 290px); gap: clamp(40px, 7vw, 96px); align-items: center; }
