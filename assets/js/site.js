@@ -225,7 +225,19 @@
     });
   }
 
-  function init() { renderLists(); wireMenu(); }
+  /* links that leave the site, and the CV, open in a new tab */
+  function markExternal(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("a[href]"), function (a) {
+      var h = a.getAttribute("href");
+      if (a.hasAttribute("target")) return;
+      if ((/^https?:\/\//i.test(h) && a.host !== location.host) || /\.pdf([?#]|$)/i.test(h)) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+    });
+  }
+
+  function init() { renderLists(); markExternal(document); wireMenu(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
