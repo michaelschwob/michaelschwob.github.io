@@ -4,7 +4,7 @@
   "use strict";
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var CV = "assets/Schwob_CV.pdf";
+  var CV = "https://drive.google.com/file/d/14p0gaD2OM2fE_emWhfiYEyYtYGA0u65I/view";
 
   function esc(s) {
     return String(s == null ? "" : s)

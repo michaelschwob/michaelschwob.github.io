@@ -211,7 +211,7 @@ window.SITE = {
   /* presenter: leave out when Michael presented; otherwise give the presenter.
      video: a link to a recording, if there is one */
   talks: [
-    { date: "2026-12", title: "Composition as direction: An active-set ray-based model for sparse high-dimensional compositional data", where: "LACSC-TIES-EnviBayes-EnvrASA Joint Conference, Mexico City, Mexico" },
+    { date: "2026-12", title: "Composition as direction: An active-set ray-based model for sparse high-dimensional compositional data", where: "LACSC-TIES-EnviBayes-EnvrASA Joint Conference, Mexico City, Mexico", video: "https://youtu.be/044m12BExQ0" },
     { date: "2026-10", title: "Mechanism-level Bayesian inference for latent Gaussian models: A scalable framework for spatial flow", where: "Fall Technical Conference, Charlotte, NC", video: "https://www.youtube.com/watch?v=rqLiEvonQTY&list=PL6K1rIq-gfFQOA1ROQXnABjdi-OJQRdju" },
     { date: "2026-08", title: "Dyadic models for nonstationary gene flow in landscape genomics", where: "Joint Statistical Meetings, Boston, MA" },
     { date: "2026-08", title: "Bayesian dyadic hierarchical model for linguistic data", where: "Joint Statistical Meetings, Boston, MA", presenter: "A Ross" },

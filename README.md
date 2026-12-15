@@ -10,7 +10,6 @@ The site is plain HTML, CSS, and JavaScript. There is no build step: GitHub Page
 |---|---|
 | `index.html`, `research.html`, `publications.html`, `teaching.html`, `students.html` | The pages. Prose lives here. |
 | `assets/js/data.js` | Publications, talks, news, students, and grants. Edit this file to update the lists on every page. |
-| `assets/Schwob_CV.pdf` | The CV that the navigation links to. |
 | `assets/img/figures/*.svg` | The four research plates. Each has named layers and editable text, so they open cleanly in Inkscape. |
 | `assets/img/sees-lab-logo.svg` | The SEES Lab logo in greyscale, traced from the color original, with the letters and the bar and LAB on separate layers. Dark mode inverts it. |
 | `assets/js/field.js` | The simulated latent process behind the home page header. |
@@ -32,7 +31,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step: GitHub Page
 
 **Update a student.** Students are listed in `students` in `data.js`, and `level` places each one under Graduate Students, Undergraduate Students, or Former Students (`graduate`, `undergraduate`, or `former`). `topic` is the short description under each name, and `program` is optional. When a student finishes a degree, add an entry with `level: "former"` and `completed` set to the year (for example, `completed: 2026` shows "M.S., Statistics, 2026").
 
-**Replace the CV.** Overwrite `assets/Schwob_CV.pdf`, keeping the same file name.
+**Update the CV.** Every CV link on the site opens `Curriculum_Vitae.pdf` in Google Drive, so the site itself needs no change. In Google Drive, select the file, choose Manage versions (from the More menu or by right-clicking the file), and then choose Upload new version. The new version keeps the same link. Deleting the file and uploading a new one would give it a new link, and the file needs to stay shared with "Anyone with the link". To point the site at a different file, replace the Drive link in each HTML page and in `assets/js/site.js`.
 
 **Change the text of a page.** Edit the page's HTML file directly. The note to prospective students is in `students.html`.
 
